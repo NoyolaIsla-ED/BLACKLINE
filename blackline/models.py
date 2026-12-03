@@ -87,7 +87,10 @@ class Producto(models.Model):
 
     nombre = models.CharField(max_length=120, verbose_name='nombre')
     categoria = models.CharField(max_length=20, choices=CATEGORIAS, verbose_name='categoría')
-    descripcion = models.CharField(max_length=200, verbose_name='descripción')
+    descripcion = models.TextField(
+    max_length=1000,
+    verbose_name='descripción'
+)
     precio = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='precio')
     imagen_url = models.URLField(max_length=500, verbose_name='URL de imagen')
     activo = models.BooleanField(default=True, verbose_name='activo')
@@ -104,7 +107,7 @@ class Producto(models.Model):
 
 class Pedido(models.Model):
     """Compra hecha desde el carrito."""
-    
+
     ESTADOS_PAGO = [
         ('PENDIENTE', 'Pendiente'),
         ('PAGADO', 'Pagado (simulado)'),

@@ -17,3 +17,23 @@
 .footer{border-top:1px solid var(--line);padding:42px 7%;display:flex;justify-content:space-between;gap:35px;color:#777;font-size:11px}.footer b{color:#aaa}.footer .logo{color:#eee;margin-bottom:8px}.social{color:#999;margin-top:12px}
 @media(max-width:1050px){.service-grid{grid-template-columns:repeat(2,1fr)}.hero{gap:35px}.hero-photo{height:460px}}
 @media(max-width:780px){.header{padding:0 5%;height:70px}.header-cta{display:none}.menu-toggle{display:block}.nav{display:none;position:absolute;top:70px;left:0;width:100%;padding:20px 5%;background:#0b0c0c;border-bottom:1px solid var(--line);flex-direction:column;gap:15px}.nav.open{display:flex}.hero{grid-template-columns:1fr;padding:65px 6%}.hero-photo{height:400px}.trust-bar{grid-template-columns:repeat(2,1fr);gap:22px}.section{padding:65px 6%}.section-head{align-items:start;gap:20px}.section-head h2,.experience h2,.reviews h2{font-size:39px}.service-grid,.team-grid,.review-grid,.product-grid,.contact-layout,.booking-layout,.experience{grid-template-columns:1fr}.experience{margin:0 6% 65px}.experience-copy{padding:40px 28px}.experience-photo{min-height:330px}.cta-banner{margin:55px 6% 65px;padding:35px 28px;flex-direction:column;align-items:flex-start}.page-hero{padding:75px 6% 50px}.page-hero h1{font-size:48px}.form-grid{grid-template-columns:1fr}.footer{padding:35px 6%;flex-direction:column}.filters .cart-button{margin-left:0}.hero-mini{display:none}}
+/* MEJORA DE DESCRIPCIONES DE PRODUCTOS */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 10px;
+    overflow-wrap: break-word;
+}
+
+.product-card .btn-small {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 10px;
+}
