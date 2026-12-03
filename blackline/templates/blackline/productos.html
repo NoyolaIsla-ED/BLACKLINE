@@ -79,7 +79,7 @@
 
                 <h3>{{ p.nombre }}</h3>
 
-                <p>{{ p.descripcion }}</p>
+                <p class="product-description">{{ p.descripcion|linebreaksbr }}</p>
 
                 <strong>${{ p.precio|floatformat:"-2" }}</strong>
 
