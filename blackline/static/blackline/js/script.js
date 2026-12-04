@@ -56,7 +56,7 @@ function update(msg){
   box.classList.remove('hidden');
   const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
   box.innerHTML='<h3>Tu carrito</h3>'+(msg?`<div class="form-message">${esc(msg)}</div>`:'')
-    +cart.map(i=>`<div class="cart-row"><span>${esc(i.name)} í— ${i.qty}</span><span>${money(i.price*i.qty)}
+    +cart.map(i=>`<div class="cart-row"><span>${esc(i.name)} &times; ${i.qty}</span><span>${money(i.price*i.qty)}
       <button type="button" data-act="menos" data-id="${i.id}" title="Quitar una pieza" style="${qb}">-</button>
       <button type="button" data-act="mas" data-id="${i.id}" title="Agregar una pieza" style="${qb}">+</button>
       <button type="button" data-act="quitar" data-id="${i.id}" title="Eliminar producto" style="${qb};color:#ff6b6b">✕</button></span></div>`).join('')
