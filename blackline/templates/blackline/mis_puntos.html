@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis puntos | BLACKLINE</title>
+    <link rel="stylesheet" href="{% static 'blackline/css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <a class="logo" href="/">BLACKLINE</a>
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/productos/">Productos</a>
+        <a href="/citas/">Citas</a>
+        <a href="/mis-compras/">Mis compras</a>
+    </nav>
+</header>
+
+<main class="container" style="padding:50px 20px; max-width:900px; margin:auto;">
+
+    <h1>Programa de fidelidad BLACKLINE</h1>
+    <p>¡Gracias por elegirnos! Tus compras te ayudan a acumular puntos.</p>
+
+    <section style="background:#171a18; border:1px solid #b89b5e; padding:35px; margin:30px 0; border-radius:12px; text-align:center;">
+
+        <h2 style="color:#b89b5e;">MIS PUNTOS</h2>
+
+        <p style="font-size:65px; font-weight:bold; margin:15px 0;">
+            {{ fidelidad.puntos }}
+        </p>
+
+        <p>Puntos acumulados</p>
+
+    </section>
+
+    <section style="background:#171a18; border:1px solid #303431; padding:25px; border-radius:10px;">
+
+        <h2>¿Cómo funciona?</h2>
+
+        <p>Por cada $10 MXN de compra pagada acumulas 1 punto.</p>
+
+        <p>Los puntos se guardan en tu cuenta BLACKLINE.</p>
+
+        <p>¡Sigue comprando y acumula más puntos!</p>
+
+    </section>
+
+    <div style="margin-top:30px;">
+        <a href="/productos/" class="btn btn-primary">Ver productos</a>
+        <a href="/mis-compras/" class="btn btn-primary">Mis compras</a>
+    </div>
+
+</main>
+
+</body>
+</html>

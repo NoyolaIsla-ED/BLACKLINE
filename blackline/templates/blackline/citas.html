@@ -1,4 +1,4 @@
-{% load static %}
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -15,14 +15,14 @@
         <span>BL</span> BLACKLINE
     </a>
 
-    <button class="menu-toggle">☰</button>
+    <button class="menu-toggle">â˜°</button>
 
     <nav class="nav">
         <a href="{% url 'inicio' %}">Inicio</a>
         <a href="{% url 'servicios' %}">Servicios</a>
         <a class="active" href="{% url 'citas' %}">Agendar cita</a>
         <a href="{% url 'productos' %}">Productos</a>
-        <a href="{% url 'resenas' %}">Reseñas</a>
+        <a href="{% url 'resenas' %}">ReseÃ±as</a>
         <a href="{% url 'contacto' %}">Contacto</a>
     </nav>
 
@@ -30,14 +30,14 @@
 </header>
 
 <section class="page-hero booking-hero">
-    <div class="eyebrow">RESERVA EN LÍNEA</div>
+    <div class="eyebrow">RESERVA EN LÃNEA</div>
     <h1>Agenda tu <span>cita.</span></h1>
-    <p>Elige servicio, barbero y horario. Tu reserva se guarda al instante y te enviamos la confirmación por correo.</p>
+    <p>Elige servicio, barbero y horario. Tu reserva se guarda al instante y te enviamos la confirmaciÃ³n por correo.</p>
 </section>
 
 <section class="section booking-layout">
 
-    <form id="appointmentForm" class="form-card" method="post" action="{% url 'citas' %}">
+   <form id="appointmentForm" class="form-card" method="post" action="{% url 'citas' %}" data-availability-url="{% url 'disponibilidad_citas' %}">
         {% csrf_token %}
 
         <h2>Reserva tu cita</h2>
@@ -50,12 +50,12 @@
             </label>
 
             <label>
-                Teléfono
+                TelÃ©fono
                 <input required name="telefono" placeholder="55 0000 0000">
             </label>
 
             <label style="grid-column:1/-1">
-                Correo electrónico (te enviamos la confirmación)
+                Correo electrÃ³nico (te enviamos la confirmaciÃ³n)
                 <input required type="email" name="correo" placeholder="correo@gmail.com">
             </label>
 
@@ -71,10 +71,10 @@
 
             <label>
                 Barbero
-                <select required name="barbero">
+                <select required name="barbero" id="barberoSelect">
                     <option value="">Selecciona</option>
                     {% for b in barberos %}
-                    <option>{{ b }}</option>
+                    <option value="{{ b }}">{{ b }}</option>
                     {% endfor %}
                 </select>
             </label>
@@ -86,17 +86,21 @@
 
             <label>
                 Hora
-                <select required name="hora">
-                    <option value="">Selecciona</option>
+                <select required name="hora" id="horaSelect">
+                    <option value="">Primero selecciona barbero y fecha</option>
                     {% for h in horas %}
-                    <option>{{ h }}</option>
+                    <option value="{{ h }}">{{ h }}</option>
                     {% endfor %}
                 </select>
             </label>
 
         </div>
 
-        <button class="btn btn-primary full">Confirmar reserva →</button>
+        <p id="availabilityMessage" class="form-message" aria-live="polite">
+            Selecciona un barbero y una fecha para consultar los horarios.
+        </p>
+
+        <button class="btn btn-primary full" type="submit">Confirmar reserva â†’</button>
 
         <div id="appointmentMessage" class="form-message"></div>
     </form>
@@ -111,7 +115,7 @@
             <div>
                 <strong>Diego R.</strong>
                 <small>Especialista en fades</small>
-                <i>● Disponible</i>
+                <i>â— Consulta horarios al reservar</i>
             </div>
         </div>
 
@@ -120,7 +124,7 @@
             <div>
                 <strong>Alex M.</strong>
                 <small>Barba y afeitado</small>
-                <i>● Disponible</i>
+                <i>â— Consulta horarios al reservar</i>
             </div>
         </div>
 
@@ -128,35 +132,19 @@
             <b>ML</b>
             <div>
                 <strong>Marco L.</strong>
-                <small>Cortes clásicos</small>
-                <i>● Disponible</i>
+                <small>Cortes clÃ¡sicos</small>
+          <i>â— Consulta horarios al reservar</i>
             </div>
-        </div>
-
-        <hr>
-
-        <div class="hours">
-            <strong>Horario</strong>
-            <span>Lunes – Sábado · 10:00 – 20:00</span>
-            <span>Domingo · Cerrado</span>
         </div>
 
     </aside>
 
 </section>
 
-<footer class="footer">
-    <div>
-        <a class="logo" href="{% url 'inicio' %}">
-            <span>BL</span> BLACKLINE
-        </a>
-        <p>Estilo que habla por ti.</p>
-    </div>
-
-    <p>© 2026 BLACKLINE Barbería.</p>
-</footer>
-
 <script src="{% static 'blackline/js/script.js' %}"></script>
+<script>
+console.log("BLACKLINE: citas cargadas");
+</script>
 
 </body>
 </html>

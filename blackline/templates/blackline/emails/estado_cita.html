@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Actualización de cita BLACKLINE</title>
+</head>
+<body>
+    <h2>BLACKLINE | Barbería Premium</h2>
+
+    <p>Hola, {{ cita.nombre }}.</p>
+
+    {% if cita.estado == 'CONFIRMADA' %}
+        <h3>¡Tu cita ha sido confirmada!</h3>
+        <p>Tu reservación está confirmada. Te esperamos.</p>
+    {% elif cita.estado == 'CANCELADA' %}
+        <h3>Tu cita ha sido cancelada.</h3>
+        <p>Si deseas otra fecha, puedes realizar una nueva reservación.</p>
+    {% endif %}
+
+    <p><strong>Detalles de tu cita:</strong></p>
+    <ul>
+        <li>Servicio: {{ cita.servicio }}</li>
+        <li>Fecha: {{ cita.fecha }}</li>
+        <li>Hora: {{ cita.hora }}</li>
+        <li>Barbero: {{ cita.barbero }}</li>
+    </ul>
+
+    <p>Gracias por elegir BLACKLINE.</p>
+</body>
+</html>

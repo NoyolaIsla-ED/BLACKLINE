@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis citas | BLACKLINE</title>
+    <link rel="stylesheet" href="{% static 'blackline/css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <a class="logo" href="/">BLACKLINE</a>
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/servicios/">Servicios</a>
+        <a href="/citas/">Agendar cita</a>
+    </nav>
+</header>
+
+<main class="container" style="padding:50px 20px; max-width:1000px; margin:auto;">
+    <h1>Mi historial de citas</h1>
+    <p>Consulta tus reservaciones y su estado.</p>
+
+    {% if citas %}
+        {% for cita in citas %}
+            <section style="background:#171a18; border:1px solid #303431; padding:25px; margin:20px 0; border-radius:10px;">
+                <h2>{{ cita.servicio.nombre }}</h2>
+                <p><strong>Fecha:</strong> {{ cita.fecha|date:"d/m/Y" }}</p>
+                <p><strong>Hora:</strong> {{ cita.hora }}</p>
+                <p><strong>Barbero:</strong> {{ cita.barbero }}</p>
+                <p><strong>Estado:</strong> {{ cita.get_estado_display }}</p>
+                {% if cita.estado == 'PENDIENTE' or cita.estado == 'CONFIRMADA' %}
+<form method="POST" action="{% url 'cancelar_cita' cita.id %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary"
+        onclick="return confirm('¿Estás seguro de cancelar esta cita?');">
+        Cancelar cita
+    </button>
+</form>
+{% endif %}
+            </section>
+        {% endfor %}
+    {% else %}
+        <p>Todavía no tienes citas registradas.</p>
+        <a href="/citas/" class="btn btn-primary">Agendar una cita</a>
+    {% endif %}
+</main>
+
+</body>
+</html>
