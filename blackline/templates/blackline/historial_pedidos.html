@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis compras | BLACKLINE</title>
+    <link rel="stylesheet" href="{% static 'blackline/css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <a class="logo" href="/">BLACKLINE</a>
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/productos/">Productos</a>
+        <a href="/citas/">Citas</a>
+    </nav>
+</header>
+
+<main class="container" style="padding:50px 20px; max-width:1000px; margin:auto;">
+    <h1>Mi historial de compras</h1>
+    <p>Consulta tus pedidos y el estado de cada compra.</p>
+
+    {% if pedidos %}
+        {% for pedido in pedidos %}
+        <section style="background:#171a18; border:1px solid #303431; padding:25px; margin:20px 0; border-radius:10px;">
+            <h2>Pedido #{{ pedido.id }}</h2>
+            <p><strong>Fecha:</strong> {{ pedido.creado|date:"d/m/Y H:i" }}</p>
+            <p><strong>Total:</strong> ${{ pedido.total }}</p>
+            <p><strong>Método de pago:</strong> {{ pedido.get_metodo_pago_display|default:pedido.metodo_pago }}</p>
+            <p><strong>Estado del pago:</strong> {{ pedido.get_estado_pago_display }}</p>
+
+            <h3>Productos</h3>
+            {% for item in pedido.items.all %}
+                <p>{{ item.nombre }} × {{ item.cantidad }} — ${{ item.subtotal }}</p>
+            {% endfor %}
+        </section>
+        {% endfor %}
+    {% else %}
+        <p>Todavía no tienes compras registradas.</p>
+        <a href="/productos/" class="btn btn-primary">Explorar productos</a>
+    {% endif %}
+</main>
+
+</body>
+</html>

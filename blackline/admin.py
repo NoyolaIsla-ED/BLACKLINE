@@ -1,6 +1,8 @@
 from django.contrib import admin
+from django.utils.html import format_html
 
-from .models import Cita, Pedido, PedidoItem, Producto, Resena, Servicio
+from .models import Cita, Pedido, PedidoItem, Producto, Resena, Servicio, ClienteFidelidad
+from .correos import enviar_notificacion_estado_cita
 
 
 @admin.register(Servicio)
@@ -26,20 +28,38 @@ class ServicioAdmin(admin.ModelAdmin):
 
 @admin.register(Cita)
 class CitaAdmin(admin.ModelAdmin):
-    list_display = ('fecha', 'hora', 'nombre', 'telefono', 'correo', 'servicio', 'barbero', 'estado', 'creado')
+    list_display = (
+        'fecha', 'hora', 'nombre', 'telefono', 'correo',
+        'cliente', 'servicio', 'barbero', 'estado', 'creado'
+    )
     list_editable = ('estado',)
     list_filter = ('estado', 'barbero', 'fecha', 'servicio')
-    search_fields = ('nombre', 'telefono', 'correo')
+    search_fields = ('nombre', 'telefono', 'correo', 'cliente__username')
     date_hierarchy = 'fecha'
     ordering = ('fecha', 'hora')
 
 
 @admin.register(Producto)
 class ProductoAdmin(admin.ModelAdmin):
-    list_display = ('nombre', 'categoria', 'precio', 'activo', 'orden')
-    list_editable = ('precio', 'activo', 'orden')
+    list_display = ('nombre', 'categoria', 'precio', 'existencias', 'estado_inventario', 'activo', 'orden')
+    list_editable = ('precio', 'existencias', 'activo', 'orden')
     list_filter = ('activo', 'categoria')
     search_fields = ('nombre', 'descripcion')
+
+    def estado_inventario(self, obj):
+        if obj.existencias == 0:
+            return format_html(
+                '<strong style="color: red;">{}</strong>', 'AGOTADO'
+            )
+        elif obj.existencias <= 5:
+            return format_html(
+                '<strong style="color: orange;">{}</strong>', 'POCAS EXISTENCIAS'
+            )
+        return format_html(
+            '<strong style="color: green;">{}</strong>', 'DISPONIBLE'
+        )
+
+    estado_inventario.short_description = 'Estado del inventario'
 
 
 class PedidoItemInline(admin.TabularInline):
@@ -90,3 +110,8 @@ class ResenaAdmin(admin.ModelAdmin):
     @admin.action(description='Mostrar reseñas seleccionadas')
     def mostrar(self, request, queryset):
         self.message_user(request, f'{queryset.update(visible=True)} reseña(s) visible(s).')
+@admin.register(ClienteFidelidad)
+class ClienteFidelidadAdmin(admin.ModelAdmin):
+    list_display = ('cliente', 'puntos')
+    search_fields = ('cliente__username', 'cliente__email')
+    ordering = ('-puntos',)

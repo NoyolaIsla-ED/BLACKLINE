@@ -1,6 +1,7 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q
+from django.conf import settings
 
 
 class Servicio(models.Model):
@@ -56,12 +57,35 @@ class Cita(models.Model):
     nombre = models.CharField(max_length=120, verbose_name='nombre del cliente')
     telefono = models.CharField(max_length=30, verbose_name='teléfono')
     correo = models.EmailField(blank=True, default='', verbose_name='correo del cliente')
+    cliente = models.ForeignKey(
+    settings.AUTH_USER_MODEL,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name='citas'
+)
     servicio = models.ForeignKey(Servicio, on_delete=models.PROTECT, related_name='citas', verbose_name='servicio')
     barbero = models.CharField(max_length=40, choices=BARBEROS, verbose_name='barbero')
     fecha = models.DateField(verbose_name='fecha')
     hora = models.CharField(max_length=5, choices=HORAS, verbose_name='hora')
     estado = models.CharField(max_length=12, choices=ESTADOS, default=PENDIENTE, verbose_name='estado')
     creado = models.DateTimeField(auto_now_add=True, verbose_name='creado')
+    def save(self, *args, **kwargs):
+        estado_anterior = None
+
+        if self.pk:
+            estado_anterior = Cita.objects.filter(
+                pk=self.pk
+            ).values_list('estado', flat=True).first()
+
+        super().save(*args, **kwargs)
+
+        if (
+            estado_anterior != self.estado
+            and self.estado in [self.CONFIRMADA, self.CANCELADA]
+        ):
+            from .correos import enviar_notificacion_estado_cita
+            enviar_notificacion_estado_cita(self, estado_anterior)
 
     class Meta:
         ordering = ['fecha', 'hora']
@@ -94,6 +118,10 @@ class Producto(models.Model):
     precio = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='precio')
     imagen_url = models.URLField(max_length=500, verbose_name='URL de imagen')
     activo = models.BooleanField(default=True, verbose_name='activo')
+    existencias = models.PositiveIntegerField(
+    default=0,
+    verbose_name='existencias'
+)
     orden = models.PositiveIntegerField(default=0, verbose_name='orden')
 
     class Meta:
@@ -107,6 +135,13 @@ class Producto(models.Model):
 
 class Pedido(models.Model):
     """Compra hecha desde el carrito."""
+    cliente = models.ForeignKey(
+    settings.AUTH_USER_MODEL,
+    on_delete=models.SET_NULL,
+    null=True,
+    blank=True,
+    related_name='pedidos'
+)
 
     ESTADOS_PAGO = [
         ('PENDIENTE', 'Pendiente'),
@@ -120,7 +155,6 @@ class Pedido(models.Model):
     colonia = models.CharField(max_length=120, default='', blank=True, verbose_name='colonia')
     municipio = models.CharField(max_length=120, default='', blank=True, verbose_name='municipio')
     codigo_postal = models.CharField(max_length=10, default='', blank=True, verbose_name='código postal')
-
     total = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='total')
     estado_pago = models.CharField(
         max_length=12,
@@ -143,6 +177,21 @@ class Pedido(models.Model):
 
     def __str__(self):
         return f'Pedido #{self.pk} · {self.nombre} · ${self.total}' 
+
+class ClienteFidelidad(models.Model):
+    cliente = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='fidelidad'
+    )
+    puntos = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        verbose_name = 'cliente de fidelidad'
+        verbose_name_plural = 'clientes de fidelidad'
+
+    def __str__(self):
+        return f'{self.cliente.username} - {self.puntos} puntos'
 
 class PedidoItem(models.Model):
     pedido = models.ForeignKey(Pedido, on_delete=models.CASCADE, related_name='items')

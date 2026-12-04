@@ -149,3 +149,5 @@ CORREO_NEGOCIO = 'mayorgaisla@gmail.com'
 CORREO_REAL = bool(BREVO_API_KEY)
 
 DEFAULT_FROM_EMAIL = f'BLACKLINE Barbería <{CORREO}>'
+
+LOGIN_URL = '/login/'

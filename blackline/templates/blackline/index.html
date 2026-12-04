@@ -16,6 +16,9 @@
   <button class="menu-toggle">☰</button>
 
   <nav class="nav">
+    <a href="{% url 'historial_pedidos' %}">Mis compras</a>
+    <a href="{% url 'mis_puntos' %}">Mis puntos</a>
+    <a href="{% url 'historial_citas' %}">Mis citas</a>
     <a class="active" href="{% url 'inicio' %}">Inicio</a>
     <a href="{% url 'servicios' %}">Servicios</a>
     <a href="{% url 'citas' %}">Agendar cita</a>

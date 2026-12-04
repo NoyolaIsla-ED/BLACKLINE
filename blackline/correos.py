@@ -104,3 +104,14 @@ def nota_correo(enviado, correo):
         return '(Modo de prueba: el correo no está configurado.)'
 
     return f'Te enviamos la confirmación a {correo}.'
+
+def enviar_notificacion_estado_cita(cita, estado_anterior):
+    return _enviar(
+        f'Actualización de tu cita · BLACKLINE',
+        'blackline/emails/estado_cita.html',
+        {
+            'cita': cita,
+            'estado_anterior': estado_anterior,
+        },
+        cita.correo
+    )
