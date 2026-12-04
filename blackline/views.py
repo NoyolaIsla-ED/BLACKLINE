@@ -17,6 +17,7 @@ from .correos import enviar_confirmacion_cita, enviar_confirmacion_pedido, nota_
 from .forms import CitaForm, ResenaForm, RegistroForm
 from .models import BARBEROS, HORAS, Cita, Pedido, PedidoItem, Producto, Resena, Servicio
 from .models import ClienteFidelidad
+RESENAS_POR_PAGINA = 9
 
 def inicio(request):
     visibles = Resena.objects.filter(visible=True)
